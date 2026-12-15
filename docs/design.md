@@ -11,7 +11,6 @@ This document sets the look and the feature scope. It does not pick code structu
 - Colors come from the wallpaper through matugen, with a fixed fallback palette for when matugen is off.
 - Heavy customisation: every token and module can be set in the user's Nix config.
 - NixOS first: one clear settings model that never fights the GUI.
-- Light gacha touches with Blue Archive inspiration. All art and sound are original or fan-made, never official Blue Archive assets.
 - Dense enough for a desktop bar, calm enough for a lock screen.
 
 ## Feature scope
@@ -34,7 +33,7 @@ Palette roles follow Material 3 naming. matugen writes these roles from the wall
 | `primaryContainer` / `onPrimaryContainer` | Selected launcher row, active control-center tile |
 | `secondary` / `secondaryContainer` | Secondary chips, slider track fill |
 | `tertiary` / `tertiaryContainer` | Notification accents, media artwork tint |
-| `error` / `errorContainer` | Battery critical, failed notification, rarity badge warnings |
+| `error` / `errorContainer` | Battery critical, failed notification |
 | `surface` | Bar background, popups |
 | `surfaceContainerLowest` to `surfaceContainerHighest` | Layered panels: bar, launcher, control center, cards |
 | `onSurface` / `onSurfaceVariant` | Primary and secondary text |
@@ -47,7 +46,7 @@ Rules:
 - Never hard-code hex values in components. Use the token.
 - Light and dark schemes both come from matugen. The user picks the mode; the default follows the wallpaper.
 - Per-app color overrides sit on top of the generated palette (Rare).
-- Seed presets (for example a Blue Archive cyan seed) are feed into matugen to produce a full Material 3 scheme (Gap).
+- Seed presets (for example a cyan seed) are fed into matugen to produce a full Material 3 scheme (Gap).
 
 ## Surfaces and elevation
 
@@ -118,7 +117,6 @@ Bar text uses `label`. Nothing in the bar goes above `body` size. Font scaling i
 - Layout: left (workspaces, title), center (clock), right (tray and status). Islands on `surfaceContainerLow` with `shape.full` when floating.
 - Per-monitor layouts (Rare): each monitor has its own module list, declared in Nix.
 - Bar modules from plugins (Rare): plugin modules pinned by a lockfile.
-- Gacha pull counter (Gap): a small counter in the bar that ticks up with the daily pull (see Gacha).
 
 ### Launcher
 - Level 3 surface, `shape.lg`, centered, width 640 px by default.
@@ -128,7 +126,6 @@ Bar text uses `label`. Nothing in the bar goes above `body` size. Font scaling i
 - Common: wallpaper and color-scheme switching from inside the launcher.
 - Rare: file search and emoji search.
 - Gap: NixOS option and nixpkgs package search. A result shows the exact option path to paste into a config.
-- Gap: app rarity tiers (SSR, SR, R) based on how often the app is launched. Launching is a "pull" (see Gacha).
 
 ### Notifications
 - Stack in the top-right corner, level 1 cards with `shape.md`.
@@ -147,7 +144,6 @@ Bar text uses `label`. Nothing in the bar goes above `body` size. Font scaling i
 - Media card: artwork tinted by `tertiary`.
 - Rare: sortable, resizable Material 3 tiles.
 - Gap: NixOS generation panel. Shows the current and pending generation, what changed, and a rollback action.
-- Gap: daily login or focus streak card (see Gacha).
 
 ### Lock screen
 - Full-screen `scrim` over a blurred wallpaper.
@@ -155,14 +151,12 @@ Bar text uses `label`. Nothing in the bar goes above `body` size. Font scaling i
 - Common: password plus fingerprint (fprintd) or face unlock (Howdy). Both are optional, and the password always works.
 - Errors use `error` text under the field. No animation on wrong password beyond a single 120 ms shake, which reduced motion turns off.
 - Rare: media controls and a calendar on the lock screen.
-- Gap: a sensei card that shows the pull count and the daily login reward (see Gacha).
 
 ### Overview, OSD and cheat sheet
 - Common: overview with live window previews.
 - Common: on-screen display for volume and brightness.
 - Common: keybind cheat sheet on a shortcut.
 - Rare: screenshot and screen recorder with OCR.
-- Rare: AI sidebar that talks to a local Ollama model. Off by default.
 
 ## Wallpaper and theming
 
@@ -196,21 +190,9 @@ Wispershell is NixOS first, so its configuration is a Nix module.
 - Plugin lockfile (Rare): plugins pinned to exact commits.
 - Option `programs.wispershell.theme` takes a palette path, or `null` to use matugen output.
 
-## Gacha and Blue Archive touches
-
-No shell in the comparison does gacha, so this is an open area. Keep the feel light and optional, with an option to turn all of it off.
-
-- Gap: gacha pulls for wallpapers and themes, with a pity counter that guarantees a rare after a set number of misses.
-- Gap: rarity tiers (SSR, SR, R) for apps, wallpapers and themes, with a short animation on a new pull.
-- Gap: daily login reward or focus streak, shown as a small card in the control center.
-- Gap: sensei and student cards as quick-settings tiles.
-- Gap: a short notification sound in a "voice line" style that the user creates or adds.
-- Rare: Blue Archive colour presets (cyan and blue) through matugen seeds.
-- All art, sound and names are original or fan-made. No official Blue Archive assets are shipped.
-
 ## Accessibility
 
-- Gap-level basics done well: reduced motion, font scaling, and a high-contrast palette (see Motion and accessibility).
+- Reduced motion, font scaling, and a high-contrast palette (see Motion and accessibility).
 - Every control is reachable by keyboard.
 - Lock screen works without a pointer.
 
@@ -219,9 +201,7 @@ No shell in the comparison does gacha, so this is an open area. Keep the feel li
 - Should the bar default to floating islands or a docked full-width bar?
 - Ship one font set, or only system fonts with an option to add the Google ones?
 - Does Niri need its own blur and shadow notes, or does the same tone system cover it?
-- Which Gap features go into v0.1, and which wait? Proposal: NixOS settings model, one merge rule, schema check, and capped notification history. The gacha set comes after v0.1.
-- Should the gacha features be on by default, or off until the user opts in?
-- Should the AI sidebar ship at all, given the local Ollama dependency?
+- Which Gap features go into v0.1, and which wait? Proposal: NixOS settings model, one merge rule, schema check, and capped notification history.
 
 ## Next steps
 
